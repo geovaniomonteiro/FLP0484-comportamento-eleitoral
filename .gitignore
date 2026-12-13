@@ -1,0 +1,22 @@
+# dados brutos (baixados pela rota completa; vários GB)
+01_dados/brutos/*
+!01_dados/brutos/.gitkeep
+# saídas geradas pelo código (refeitas por rodar.sh)
+04_texto/artigo/figuras/
+04_texto/artigo/tabelas/
+04_texto/artigo/numeros.tex
+# LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+# Python e sistema
+__pycache__/
+*.pyc
+.DS_Store

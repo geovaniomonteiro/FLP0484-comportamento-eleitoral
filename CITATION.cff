@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Se usar este material, cite-o como abaixo."
+title: "Quem paga pelo corte? O pente-fino do Bolsa Família de 2023, o voto em Lula e a reeleição dos prefeitos — pacote de replicação"
+authors:
+  - family-names: Monteiro
+    given-names: Geovanio Alves
+    affiliation: "Universidade de São Paulo"
+date-released: 2026-12-12
+license: MIT
+repository-code: "https://github.com/geovaniomonteiro/FLP0484-comportamento-eleitoral"
+keywords:
+  - comportamento eleitoral
+  - Bolsa Família
+  - voto retrospectivo
+  - eleições municipais

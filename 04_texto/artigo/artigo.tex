@@ -1,0 +1,246 @@
+% ============================================================================
+%  Trabalho final – FLP0484 Comportamento Eleitoral (DCP/FFLCH/USP), 2026
+%  Compilar: latexmk -pdf artigo.tex   (pdflatex + biber)
+%  Figuras, tabela e números (numeros.tex) são gerados por 02_codigo/06_analise.py.
+% ============================================================================
+\documentclass[12pt,a4paper,oneside,article,brazil]{abntex2}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage{icomma}
+\usepackage[left=3cm,top=3cm,right=2cm,bottom=2cm]{geometry}
+\usepackage{csquotes}
+\usepackage{graphicx,booktabs,array,float,amsmath,bm}
+\usepackage{enumitem}
+\usepackage[font=small,labelsep=period,justification=justified,singlelinecheck=false]{caption}
+\usepackage[style=apa,backend=biber]{biblatex}
+\DeclareLanguageMapping{brazil}{brazilian-apa}
+\addbibresource{referencias.bib}
+\hypersetup{hidelinks}
+\urlstyle{same}
+\renewcommand{\ABNTEXchapterfont}{\rmfamily\bfseries}
+\renewcommand{\ABNTEXsectionfont}{\rmfamily\bfseries}
+\renewcommand{\ABNTEXsectionfontsize}{\large}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\pagestyle{simple}
+
+\newcommand{\notafonte}[1]{\par\vspace{1pt}{\SingleSpacing\scriptsize\raggedright #1\par}}
+
+\input{numeros}
+
+\begin{document}
+\OnehalfSpacing
+
+\begin{center}
+\SingleSpacing
+\textsc{Universidade de São Paulo}\\
+Faculdade de Filosofia, Letras e Ciências Humanas\\
+Departamento de Ciência Política\\
+FLP0484 - Comportamento Eleitoral - Prof. Sergio Simoni Junior\\[0.4cm]
+Geovanio Alves Monteiro - Nº USP 12610816\\
+Trabalho final - São Paulo, dezembro de 2026\\[0.8cm]
+{\large\textbf{Quem paga pelo corte?}}\\[0.15cm]
+{\textbf{O pente-fino do Bolsa Família de 2023, o voto em Lula e a reeleição dos prefeitos}}
+\end{center}
+
+\vspace{0.4cm}
+
+\section{Introdução}
+
+Desde a reeleição de 2006, o Programa Bolsa Família ocupa lugar central nas explicações do voto no
+Partido dos Trabalhadores. A votação de Lula deslocou-se para os municípios mais pobres e mais atendidos
+pelo programa \parencite{hunter2007,soares2008}, e esse deslocamento foi lido como recompensa retrospectiva
+a uma política \parencite{hunter2007}, como realinhamento de classe \parencite{singer2012} ou como efeito
+da competição partidária \parencite{limongi2015}. Em todas essas leituras, a pergunta é se o eleitor
+recompensa quem lhe dá um benefício. Este trabalho examina a situação inversa: o eleitor pune quem retira o
+benefício? E, se pune, a quem atribui a retirada?
+
+Em 2023, o governo Lula promoveu uma revisão do Cadastro Único que a imprensa chamou de pente-fino e que
+cancelou milhões de benefícios ao longo do ano \parencite{santos2024}. A decisão foi federal, mas a execução
+coube às prefeituras. São os municípios que cadastram e atualizam as famílias \parencite{brasil2022}, e as
+regras da revisão de 2023 atribuíram à gestão municipal a convocação das famílias e o tratamento dos
+cadastros sob suspeita, com recursos repassados para esse fim \parencite{mds2023}. O eleitor atingido
+tinha, assim, dois responsáveis possíveis, o presidente e o prefeito, e duas ocasiões para se manifestar,
+a eleição municipal de 2024 e a presidencial de 2026. A pergunta do trabalho é quem, se alguém, pagou pelo
+corte nas urnas.
+
+\section{Literatura e hipóteses}
+
+Derivo quatro hipóteses de três discussões da disciplina. A primeira é a do voto retrospectivo, segundo a
+qual o eleitor julga o governo pelos resultados que experimentou \parencite{fiorina1981}. No Brasil, a
+avaliação do governo é boa preditora do voto presidencial \parencite{carreirao1999,amaral2015}, e perder
+um benefício é das experiências retrospectivas mais diretas que um governo pode produzir. Se essa lógica
+vale, o voto em Lula deve ter caído mais onde o corte foi mais intenso (H1).
+
+A segunda discussão trata o lulismo como vínculo duradouro, e não como troca de benefício por voto
+\parencite{singer2012}. \textcite{simoni2021} mostra que boa parte do efeito eleitoral do programa opera
+sobre quem apenas conhece beneficiários, ou seja, pela imagem do programa e não pela situação de cada
+família. \textcite{correa2015} lembra ainda que o programa tem custos eleitorais, de modo que um corte
+apresentado como combate a fraudes pode agradar a parte do eleitorado. Num eleitorado calcificado
+\parencite{nunes2023}, essa leitura prevê que o corte não altera o voto em Lula (H2), que é a hipótese
+rival de H1.
+
+A terceira discussão questiona um pressuposto do voto retrospectivo, o de que o eleitor sabe a quem
+atribuir o que lhe aconteceu. Num programa federal executado pelos municípios, a atribuição pode seguir a
+proximidade ou o partido. Pela proximidade, o eleitor culpa quem lhe comunicou o corte, e a chance de
+reeleição do prefeito cai onde o corte foi maior, qualquer que seja o seu partido (H3). Pelo partido, o
+eleitor usa a identificação do programa com o PT \parencite{hunter2007,zucco2008} e os sentimentos
+partidários \parencite{ribeiro2016} como atalho, e a punição recai sobre o governo e seus aliados locais,
+mas não sobre os prefeitos da oposição (H4). As hipóteses são, portanto:
+
+\begin{itemize}[leftmargin=2.2cm,labelwidth=0.7cm,labelsep=0.35cm,align=left,itemsep=1pt,topsep=4pt]
+  \item[\textbf{H1}] \textit{Quanto maior o corte no município, maior a queda do voto em Lula entre 2022 e 2026.}
+  \item[\textbf{H2}] \textit{O corte não altera o voto em Lula.}
+  \item[\textbf{H3}] \textit{Quanto maior o corte, menor a chance de reeleição do prefeito em 2024, qualquer que seja o
+  seu partido.}
+  \item[\textbf{H4}] \textit{O corte reduz a chance de reeleição apenas dos prefeitos do campo político do
+  presidente.}
+\end{itemize}
+
+\section{Dados e desenho}
+
+O corte foi medido com os arquivos mensais de pagamento da Controladoria-Geral da União
+\parencite{cgu2026}, que permitem acompanhar cada família pelo seu Número de Identificação Social.
+Considerei como saída definitiva a de quem deixou de receber em 2023 e permanecia fora do programa em junho
+de 2024. A Figura~\ref{fig:serie} mostra que essas saídas se concentram em duas ondas, em março e em
+julho, que identifico como o pente-fino. Como parte das saídas ocorreria de qualquer forma, descontei o
+ritmo normal de saídas de cada município no segundo semestre de 2022. A variável explicativa é, assim, o
+número de famílias cortadas a cada 100 eleitores, além das que sairiam normalmente. No município mediano,
+ela vale \CCorteMediana{}, e vai de \CCortePDez{} a \CCortePNov{} entre os 10\% menos e os 10\% mais
+atingidos.
+
+\begin{figure}[H]
+  \centering
+  \caption{Famílias no programa e saídas definitivas, 2022--2023}
+  \label{fig:serie}
+  \includegraphics[width=.95\textwidth]{figuras/fig1_serie_mensal.pdf}
+  \notafonte{Nota: (a) famílias pagas por mês; as faixas marcam as duas ondas do pente-fino. (b) Famílias pagas
+  em dezembro de 2022 que saíram em cada mês de 2023 e não voltaram até junho de 2024.
+  Fonte: elaboração própria com dados de \textcite{cgu2026}.}
+\end{figure}
+
+Para o presidente, a variável dependente é a variação da porcentagem de votos válidos de Lula entre o
+segundo turno de 2022 e o de 2026 \parencite{tse2026}. Para os prefeitos, é a reeleição em 2024 do prefeito
+eleito em 2020, entre os \CPrefEleg{} que podiam concorrer. Considero todos eles, tenham ou não se
+candidatado, para não depender da decisão de concorrer. Para H4, estimo o modelo separadamente para os
+\CPrefEsq{} prefeitos de partidos do campo do presidente (PT, PCdoB, PV, PSB, PDT, PSOL e Rede) e para os
+\CPrefOut{} demais.
+
+Os modelos são estimados por mínimos quadrados ordinários, com efeitos fixos de estado e erros-padrão
+agrupados por estado:
+\begin{equation*}
+  \text{Resultado}_{m} = \alpha + \beta \times \text{Corte}_{m} + \text{Controles}_{m} + \text{Estado}_{m}
+  + \text{erro}_{m},
+\end{equation*}
+em que o resultado é a variação do voto em Lula ou a reeleição do prefeito no município $m$. O coeficiente
+$\beta$ é o que interessa: ele indica quanto o resultado muda, em pontos percentuais, a cada família cortada
+por 100 eleitores, comparando municípios do mesmo estado e com as mesmas características. O modelo
+simples (1) contém o corte, o ponto de partida (o voto em Lula em 2022 ou a
+votação do prefeito em 2020) e o ritmo normal de saídas, que entra no cálculo do próprio corte. O modelo
+com controles (2) acrescenta quatro variáveis escolhidas por afetarem ao mesmo tempo a intensidade do corte
+e o voto. A cobertura do programa em 2022 é a variável central dos estudos sobre o programa
+\parencite{hunter2007,soares2008,correa2015}, e onde há mais beneficiários há mais o que cortar. O PIB per
+capita e o tamanho da população são os correlatos do voto em Lula usados por \textcite{soares2008} e
+\textcite{correa2015}. Por fim, as entradas no programa em 2022, ano da expansão eleitoral do Auxílio
+Brasil, medem o cadastro que o pente-fino veio revisar e são a variável mais associada ao corte (correlação
+de 0,36). Os efeitos fixos de estado incorporam as diferenças regionais destacadas por
+\textcite{soares2008}.
+
+\section{Resultados}
+
+A Figura~\ref{fig:efeitos} apresenta o efeito estimado do corte nos dois modelos, e as estimativas
+completas estão no apêndice. Lula perdeu em média \CDLulaMedia{} pontos percentuais entre 2022 e 2026. No
+modelo simples, o corte aparece associado a uma perda menor (\CCoefLulaBas; $p=\CPLulaBas$), mas a
+associação desaparece com os controles (\CCoefLula; $p=\CPLula$). O corte foi maior onde havia mais
+beneficiários, onde Lula já resistia melhor, e uma vez considerada a cobertura do programa não resta
+relação entre o corte e o voto. H1 é rejeitada, e o resultado é compatível com H2.
+
+\begin{figure}[H]
+  \centering
+  \caption{Efeito do corte sobre o voto em Lula e a reeleição dos prefeitos}
+  \label{fig:efeitos}
+  \includegraphics[width=\textwidth]{figuras/fig2_efeitos.pdf}
+  \notafonte{Nota: efeito de uma família cortada a cada 100 eleitores, em pontos percentuais, e intervalo de
+  confiança de 95\%. Modelo (1): corte, ponto de partida, saídas normais e efeitos fixos de estado; modelo
+  (2): acrescenta cobertura do programa, PIB per capita, população e entradas em 2022. Em (b), prefeitos
+  eleitos em 2020 que podiam disputar a reeleição. Fonte: elaboração própria com dados de
+  \textcite{cgu2026}, \textcite{tse2026} e \textcite{ibge2026}.}
+\end{figure}
+
+Nas eleições municipais, \CReelPct\% dos prefeitos elegíveis foram reeleitos. Considerando todos eles, o
+corte não alterou a chance de reeleição (\CCoefReel; $p=\CPReel$), e H3 é rejeitada. Entre os prefeitos
+que não são do campo do presidente, o efeito também é nulo com os controles (\CCoefReelOut; $p=\CPReelOut$).
+Entre os prefeitos de esquerda, ele é negativo nos dois modelos e, com os controles, indica que passar do
+município mediano para um dos 10\% mais atingidos reduz a chance de reeleição em cerca de \CSaltoReelEsq{}
+pontos percentuais (\CCoefReelEsq; $p=\CPReelEsq$). A estimativa é imprecisa, pois conta com apenas
+\CPrefEsq{} casos, mas tem o sinal previsto por H4. O baixo $R^2$ dos modelos de reeleição era esperado,
+pois o resultado depende sobretudo de fatores locais; o que interessa é o coeficiente do corte. Acrescentar a
+proporção de pretos e pardos e a de evangélicos não altera essas conclusões (Lula: \CCoefRobLula; prefeitos
+de esquerda: \CCoefRobReelEsq).
+
+\section{Conclusão}
+
+Os municípios mais atingidos pelo pente-fino não puniram Lula em 2026, nem os prefeitos em geral em 2024. O
+resultado é coerente com o lulismo como vínculo duradouro \parencite{singer2012}, num eleitorado
+calcificado \parencite{nunes2023}, e com o argumento de \textcite{simoni2021} de que o efeito eleitoral do
+programa passa mais pela sua imagem do que pela situação de cada família. Para a teoria do voto
+retrospectivo, indica que nem toda perda material se converte em punição, talvez porque o mesmo governo que
+cortou também incluiu novas famílias e aumentou o valor do benefício. O único sinal de punição recai sobre
+os prefeitos aliados do presidente, o que seria compatível com um eleitor que usa o partido como atalho
+para atribuir responsabilidade.
+
+Esse sinal, porém, deve ser lido com cautela, pois o desenho compara municípios, e não o mesmo município
+antes e depois do corte. Uma associação entre o corte de 2023 e a reeleição de 2024 só indica efeito se os
+municípios que mais cortaram não vinham se comportando de forma diferente antes dele. A comparação
+necessária é repetir os modelos com eleições anteriores ao corte, como testes placebo. Seria
+importante, por isso, uma versão ampliada que repita esses testes com outras eleições e especificações e
+acrescente outras medidas, como o comparecimento eleitoral, a decisão do prefeito de concorrer e a votação
+do PT para prefeito.
+
+Mesmo com esses limites, o trabalho traz dois ganhos. O empírico é medir o corte família a família, com os
+pagamentos da CGU, e relacioná-lo a duas eleições, a municipal e a presidencial. O teórico é examinar o voto
+retrospectivo pelo lado da perda e mostrar que, num programa federal executado pelos municípios, a
+atribuição de responsabilidade não é óbvia e pode seguir o partido.
+
+Resta, por fim, o limite de toda análise agregada, pois os municípios não votam, e as famílias cortadas
+equivalem a menos de 1\% do eleitorado. Saber se foram os próprios atingidos que deixaram de apoiar o
+governo, ou se o corte agiu pela percepção de quem os cercava, como sugere \textcite{simoni2021}, exige
+dados individuais. Pesquisas de opinião que identificam quem recebe transferências e como avalia o governo,
+como o Latinobarómetro \parencite{latinobarometro2023}, permitiriam testar diretamente se a perda do
+benefício muda a avaliação de quem a sofre.
+
+\vspace{0.5cm}
+{\SingleSpacing\footnotesize\noindent\textit{Declaração de uso de inteligência artificial.} Conforme orientação
+do programa da disciplina, declaro que utilizei o assistente Claude (Anthropic) para escrever o código de
+coleta e análise dos dados e para gerar as figuras. A pergunta, as escolhas de desenho e a interpretação são
+de minha responsabilidade. Dados, código e instruções de replicação estão em
+\url{https://github.com/geovaniomonteiro/FLP0484-comportamento-eleitoral}.\par}
+
+\clearpage
+\begingroup
+\SingleSpacing
+\appto{\bibsetup}{\setlength{\bibitemsep}{0.6\baselineskip}}
+{\centering\large\textbf{Referências}\par}
+\vspace{\baselineskip}
+\printbibliography[heading=none]
+\endgroup
+
+\clearpage
+{\centering\large\textbf{Apêndice}\par}
+\vspace{\baselineskip}
+\begin{table}[htbp]
+  \centering\small
+  \caption{Efeito do corte: modelos completos}
+  \label{tab:modelos}
+  \SingleSpacing
+  \resizebox{\textwidth}{!}{\input{tabelas/tab1_modelos}}
+  \notafonte{Nota: mínimos quadrados ordinários com efeitos fixos de estado; erros-padrão agrupados por estado
+  entre parênteses. (1) modelo simples; (2) modelo com controles. Voto em Lula: variação da porcentagem de
+  votos válidos, 2022--2026. Reeleição: prefeito eleito em 2020 que podia concorrer (0 ou 100); esquerda e
+  demais referem-se ao seu campo político. $^{*}p<0,1$; $^{**}p<0,05$; $^{***}p<0,01$.
+  Fonte: elaboração própria com dados de \textcite{cgu2026}, \textcite{tse2026} e \textcite{ibge2026}.}
+\end{table}
+
+\end{document}
